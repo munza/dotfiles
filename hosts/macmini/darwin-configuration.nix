@@ -2,6 +2,7 @@
 # see that file for how to make your own.
 {
   flake,
+  inputs,
   perSystem,
   ...
 }:
@@ -87,29 +88,40 @@
   };
 
   homebrew = {
+    taps = [
+      "anomalyco/tap"
+      "driceroland/tap"
+    ];
     brews = [ "dotfiles/tap/herdr-core" ];
     casks = [
       "appcleaner"
       "bruno"
       "claude"
+      "clop"
+      "deckcraft"
       "discord"
+      "figcraft"
       "firefox"
+      "gridcraft"
       "herdr-app"
       "iina"
       "keka"
       "lightcraft"
       "linear"
       "llama-app"
-      "opensuperwhisper"
       "pdfcraft"
       "proton-drive"
       "proton-pass"
       "protonvpn"
-      "raycast"
+      "driceroland/tap/search"
+      "anomalyco/tap/hex"
       "slack"
       "tablepro"
       "tailscale-app"
+      "tinycast"
       "vectorcraft"
+      "vorssaint"
+      "wordcraft"
     ];
     # Everything installed is declared above, so rebuilds may remove the rest.
     onActivation = {
@@ -121,6 +133,8 @@
     enableRosetta = true;
     # Only taps pinned in nix: the dotfiles tap, and any added as flake inputs.
     mutableTaps = false;
+    taps."anomalyco/homebrew-tap" = inputs.homebrew-anomalyco;
+    taps."driceroland/homebrew-tap" = inputs.homebrew-driceroland;
   };
 
   # Caps Lock is only ever pressed by accident; Esc is more useful.
@@ -198,6 +212,45 @@
     };
 
     screencapture.location = "~/Pictures/Screenshots";
+
+    CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+      # ctrl+space: Select the previous input source (freed for the Rex leader key)
+      "60" = {
+        enabled = false;
+        value = {
+          parameters = [
+            32
+            49
+            262144
+          ];
+          type = "standard";
+        };
+      };
+      # cmd+space: Show Spotlight search (freed for TinyCast)
+      "64" = {
+        enabled = false;
+        value = {
+          parameters = [
+            32
+            49
+            1048576
+          ];
+          type = "standard";
+        };
+      };
+      # cmd+option+space: Show Finder search window
+      "65" = {
+        enabled = false;
+        value = {
+          parameters = [
+            32
+            49
+            1572864
+          ];
+          type = "standard";
+        };
+      };
+    };
   };
 
   # Set once at install time; never bump on upgrade.

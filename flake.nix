@@ -20,6 +20,16 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    # The Search browser's cask, for hosts/macmini.
+    homebrew-driceroland = {
+      url = "github:driceroland/homebrew-tap";
+      flake = false;
+    };
+    # The Hex dictation app's cask, for hosts/macmini.
+    homebrew-anomalyco = {
+      url = "github:anomalyco/homebrew-tap";
+      flake = false;
+    };
 
     blueprint.url = "github:numtide/blueprint";
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
