@@ -73,6 +73,7 @@
     ])
     ++ (with perSystem.llm-agents; [
       claude-code
+      opencode
     ]);
 
   # Prebuilt binaries for devenv projects and the llm-agents packages.
@@ -116,6 +117,7 @@
       "driceroland/tap/search"
       "anomalyco/tap/hex"
       "slack"
+      "t3-code"
       "tablepro"
       "tailscale-app"
       "tinycast"
