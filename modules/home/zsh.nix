@@ -5,7 +5,16 @@ flake.lib.mkModule {
   name = "zsh";
   description = "zsh";
 
-  glue.programs.zsh.enable = true;
+  glue =
+    { lib, ... }:
+    {
+      programs.zsh.enable = true;
+      # Machine-local shell code kept out of the dotfiles, sourced last so it
+      # can override anything above.
+      programs.zsh.initContent = lib.mkAfter ''
+        [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+      '';
+    };
 
   defaults =
     { pkgs, ... }:

@@ -13,6 +13,7 @@
     ./pi.nix
     ./skills.nix
     ./starship.nix
+    ./tinycast.nix
     ./zed.nix
   ];
 
