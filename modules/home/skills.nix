@@ -6,7 +6,7 @@
 #   skills remove -g <name>
 #
 # Skills written in this repo live in skills/ at its root and are linked into
-# ~/.claude/skills on every host, pointing at the checkout so edits apply at once.
+# ~/.claude/skills and ~/.agents/skills on every host, pointing at the checkout so edits apply at once.
 {
   config,
   lib,
@@ -78,11 +78,11 @@ in
       '';
     })
     {
-      home.file = lib.mapAttrs' (
+      home.file = lib.concatMapAttrs (
         name: _:
-        lib.nameValuePair ".claude/skills/${name}" {
+        lib.genAttrs [ ".claude/skills/${name}" ".agents/skills/${name}" ] (_: {
           source = config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.flakeDir}/skills/${name}";
-        }
+        })
       ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir "${flake}/skills"));
     }
   ];

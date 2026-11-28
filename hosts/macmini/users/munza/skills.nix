@@ -27,13 +27,16 @@
       ];
     }
     {
-      # Claude Code gets skill-creator from the claude.ai account.
       source = "anthropics/skills";
       skills = [
-        "skill-creator"
         "webapp-testing"
         "mcp-builder"
       ];
+    }
+    {
+      # Claude Code already gets skill-creator from the claude.ai account.
+      source = "anthropics/skills";
+      skills = [ "skill-creator" ];
       claude = false;
     }
   ];
