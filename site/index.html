@@ -81,12 +81,12 @@
             <li><i>[x]</i><b>zsh</b><span>Suggestions, highlighting, shared history, search on ↑ and ↓</span></li>
             <li><i>[x]</i><b>git</b><span>Your name and email, common settings and aliases, delta for diffs</span></li>
             <li><i>[x]</i><b>gh</b><span>GitHub CLI and git credential helper, with gh-dash</span></li>
-            <li><i>[x]</i><b>starship</b><span>A prompt from a file you edit in place</span></li>
+            <li><i>[x]</i><b>starship</b><span>A two-line prompt with Nerd Font icons</span></li>
             <li><i>[x]</i><b>fzf zoxide eza</b><span>Fuzzy finding, jumping to directories, a better <code>ls</code></span></li>
             <li><i>[x]</i><b>direnv</b><span>Per-project environments, cached with nix-direnv</span></li>
             <li><i>[x]</i><b>nix-index</b><span>Which package has a missing command, and <code>, cmd</code> to run it</span></li>
             <li><i>[x]</i><b>nh</b><span>Rebuild with a package diff and a confirm</span></li>
-            <li><i>[x]</i><b>fonts</b><span>JetBrains Mono Nerd Font for the terminal and editor</span></li>
+            <li><i>[x]</i><b>fonts</b><span>Maple Mono and JetBrains Mono Nerd Fonts</span></li>
           </ul>
         </div>
         <div class="tree">
@@ -270,7 +270,7 @@ sudo mv /etc/bashrc /etc/bashrc.before-nix-darwin"><code><span class="prompt" ar
         <div class="notes">
           <div>
             <h3>Edit in place</h3>
-            <p>Each host has a <code>config/</code> folder. Starship, Ghostty and the Neovim config live there and are linked into <code>~/.config</code>, so you edit them without rebuilding. Zed, Herdr and Colima keep their own settings files writable, with yours merged in on every rebuild.</p>
+            <p>A <code>config/</code> folder at the root holds files every host uses, and each host's own <code>config/</code> overrides them. Ghostty and the Neovim config live there and are linked into <code>~/.config</code>, so you edit them without rebuilding. Zed, Herdr and Colima keep their own settings files writable, with yours merged in on every rebuild.</p>
           </div>
           <div>
             <h3>Secrets, two ways</h3>

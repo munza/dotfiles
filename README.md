@@ -18,6 +18,7 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 ├── lib/
 │   └── default.nix            # flake.lib.mkModule — modules with use / merge / override
 ├── checks/                    # tests for lib and the secrets modules
+├── config/                    # editable files every host links: Neovim, OpenCode, AGENTS.md, skills
 ├── modules/
 │   ├── common/user.nix        # dotfiles.user — name and email, shared by both sides
 │   ├── darwin/
@@ -31,19 +32,19 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 │       ├── ghostty.nix  zed.nix  neovim.nix  aerospace.nix  herdr.nix  colima.nix
 │       ├── yazi.nix  lazygit.nix  btop.nix  clamav.nix
 │       ├── pi.nix             # AI coding agent
-│       ├── skills.nix         # agent skills, refreshed on every switch
+│       ├── agents.nix         # agent rules and skills, refreshed on every switch
 │       ├── secrets-env.nix    # secrets for one Mac — a local env file
 │       ├── secrets-sops.nix   # secrets shared by several Macs — sops in the repo
-│       └── config-links.nix   # links a host's config/ files into ~/.config
+│       └── config-links.nix   # links config/ files into ~/.config, the host's over the shared
 └── hosts/
     ├── example/               # copy this to make your own host
     │   ├── darwin-configuration.nix
     │   ├── users/example.nix
-    │   └── config/            # editable starter files: starship, ghostty, nvim
+    │   └── config/            # its own editable files, over the shared ones: ghostty, nvim
     └── macmini/               # my Mac Mini (aarch64-darwin)
         ├── darwin-configuration.nix
         ├── users/munza/       # home-manager config, one file per tool
-        └── config/            # my Neovim config, and AGENTS.md: global rules for pi and Claude Code
+        └── config/            # its own editable files: TinyCast's settings
 ```
 
 ## What You Get
@@ -54,12 +55,12 @@ On by default — turn one off with `dotfiles.<name>.enable = false`:
 - **git** — your name and email, common settings and aliases, delta for diffs
 - **gh** — GitHub CLI and git credential helper, with gh-dash
 - **glab** — GitLab CLI
-- **starship** — prompt, from an editable `starship.toml` in the host's `config/`
+- **starship** — a two-line prompt with Nerd Font icons; or, with `dotfiles.starship.defaults = false`, from an editable `config/starship.toml`
 - **fzf, zoxide, eza** — fuzzy finding, jumping to directories, a better `ls` (`ll`)
 - **direnv** — per-project environments, cached with nix-direnv
 - **nix-index** — tells you which package has a missing command; `, <command>` runs it without installing
 - **nh** — rebuild with a package diff and a confirm
-- **fonts** — JetBrains Mono Nerd Font for the terminal and editor (`dotfiles.fonts.mono` to change it)
+- **fonts** — Maple Mono and JetBrains Mono Nerd Fonts, for the terminal and editor to pick from
 - **secrets.env** — loads `~/.config/secrets.env` into every shell
 
 Opt in with `dotfiles.<name>.enable = true`:
@@ -69,12 +70,14 @@ Opt in with `dotfiles.<name>.enable = true`:
 - **herdr** — terminal session manager
 - **colima** — Docker in a lightweight VM, with `docker`, `docker compose` and `docker buildx`
 - **yazi**, **lazygit**, **btop** — file manager, git TUI, resource monitor
+- **tree** — directory listings; `tree` shows dotfiles and skips `.git`
 - **clamav** — on-demand virus scans (`clam-update`, `clam-scan`)
+- **tinycast** — links Tinycast's settings file from the host's `config/`
 
 AI coding agents, also opt in:
 
 - **pi** — the Pi coding agent; settings merged into its writable `settings.json`, packages installed on change
-- **skills** — agent skills for pi and Claude Code (`dotfiles.skills`), refreshed from their repos on every switch
+- **agents** — rules and skills for pi and Claude Code: links `config/AGENTS.md` as their global rules and `config/skills/` as skills, and installs `dotfiles.agents.skills`, refreshed from their repos on every switch
 
 On the system side: Nix with flakes and garbage collection, Homebrew installed for you, and Touch ID for `sudo` (inside tmux and herdr too), firewall on, no guest login.
 
@@ -191,7 +194,7 @@ The modules are built on [`flake.lib.mkModule`](lib/default.nix), so a new one g
 
 ### Editable Files
 
-Some config is nicer to edit by hand than through Nix. Each host has a `config/` folder next to its other files — Starship's config and the Neovim config live there and are linked into `~/.config`, so you edit them in place, no rebuild. Ghostty also reads `config/ghostty/config` on top of its Nix settings. Zed, Herdr, Colima and Pi keep their own settings files writable, with your Nix settings merged in on every rebuild.
+Some config is nicer to edit by hand than through Nix. Those files live in `config/` folders, split like modules and hosts: `config/` at the root for files every host uses, and `hosts/<host>/config/` for one host's own. For each file, the host's copy wins when it has one. The Neovim config lives there and is linked into `~/.config`, so you edit it in place, no rebuild. Ghostty also reads `ghostty/config` from both on top of its Nix settings, and with agents on, `AGENTS.md` becomes pi's and Claude Code's global rules and `skills/` holds skills written in the repo. Zed, Herdr, Colima and Pi keep their own settings files writable, with your Nix settings merged in on every rebuild.
 
 ### Secrets
 

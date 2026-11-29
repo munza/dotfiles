@@ -1,6 +1,8 @@
 # Herdr look and plugin keys. Plugin actions are <plugin_id>.<action_id>
 # (`herdr plugin action list`); herdr's defaults already use prefix+e and prefix+o.
 {
+  dotfiles.herdr.enable = true;
+
   programs.herdr.settings = {
     theme = {
       name = "tokyo-night";

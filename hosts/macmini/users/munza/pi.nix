@@ -1,6 +1,8 @@
-# Pi settings, merged into ~/.pi/agent/settings.json on rebuild.
-{ lib, pkgs, ... }:
+# Pi packages and look on top of the module's defaults, merged into
+# ~/.pi/agent/settings.json on rebuild.
 {
+  dotfiles.pi.enable = true;
+
   programs.pi-coding-agent.settings = {
     packages = [
       "npm:@juicesharp/rpiv-ask-user-question"
@@ -13,8 +15,5 @@
     ];
     defaultThinkingLevel = "medium";
     theme = "system";
-    # Bash 5 for the agent's commands; macOS's /bin/bash is 3.2.
-    shellPath = lib.getExe pkgs.bash;
-    enableInstallTelemetry = false;
   };
 }

@@ -1,12 +1,9 @@
-# AeroSpace on top of the module's bindings: small gaps between windows, and
-# apps that misbehave when tiled float instead.
+# AeroSpace on top of the module's defaults: apps that misbehave when tiled
+# float instead.
 {
-  programs.aerospace.settings = {
-    gaps.inner = {
-      horizontal = 8;
-      vertical = 8;
-    };
+  dotfiles.aerospace.enable = true;
 
+  programs.aerospace.settings = {
     on-window-detected =
       map
         (app: {

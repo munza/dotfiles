@@ -47,4 +47,14 @@ flake.lib.mkModule {
         fi
       '';
     };
+
+  defaults =
+    { lib, pkgs, ... }:
+    {
+      programs.pi-coding-agent.settings = {
+        # Bash 5 for the agent's commands; macOS's /bin/bash is 3.2.
+        shellPath = lib.getExe pkgs.bash;
+        enableInstallTelemetry = false;
+      };
+    };
 }

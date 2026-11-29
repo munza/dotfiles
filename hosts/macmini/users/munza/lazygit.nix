@@ -1,0 +1,3 @@
+{
+  dotfiles.lazygit.enable = true;
+}

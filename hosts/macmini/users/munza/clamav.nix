@@ -1,0 +1,3 @@
+{
+  dotfiles.clamav.enable = true;
+}

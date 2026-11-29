@@ -1,32 +1,19 @@
-# The monospace font terminals and editors use. The default is a Nerd Font,
-# so icons (eza, starship) render without a fallback font. Change it in your
-# host, e.g.:
-#   dotfiles.home.dotfiles.fonts.mono = { name = "FiraCode Nerd Font Mono"; package = pkgs.nerd-fonts.fira-code; };
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  cfg = config.dotfiles.fonts.mono;
-in
-{
-  options.dotfiles.fonts.mono = {
-    name = lib.mkOption {
-      type = lib.types.str;
-      # The Mono variant keeps icons one cell wide, which terminals need.
-      default = "JetBrainsMono Nerd Font Mono";
-      description = "Font family name, as apps see it.";
-    };
-    package = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.nerd-fonts.jetbrains-mono;
-      defaultText = lib.literalExpression "pkgs.nerd-fonts.jetbrains-mono";
-      description = "Package that provides the font.";
-    };
-  };
+# Fonts, copied by home-manager into ~/Library/Fonts/HomeManager. Defaults
+# install the Nerd Font builds of Maple Mono and JetBrains Mono, so eza and
+# starship icons render. Each app picks its font in the host's settings, e.g.
+#   programs.ghostty.settings.font-family = "Maple Mono NF";
+# Add more fonts in your host with home.packages.
+{ flake, ... }:
+flake.lib.mkModule {
+  name = "fonts";
+  description = "fonts";
 
-  # home-manager copies fonts from home.packages into ~/Library/Fonts/HomeManager.
-  config.home.packages = [ cfg.package ];
+  defaults =
+    { pkgs, ... }:
+    {
+      home.packages = [
+        pkgs.maple-mono.NF
+        pkgs.nerd-fonts.jetbrains-mono
+      ];
+    };
 }

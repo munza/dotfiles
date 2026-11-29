@@ -26,7 +26,6 @@
       yq-go # jq for YAML and TOML
       gping
       tealdeer
-      tree
       watchexec # rerun a command on file changes
       hyperfine # benchmark commands
       bat

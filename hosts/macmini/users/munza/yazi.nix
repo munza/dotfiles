@@ -1,0 +1,3 @@
+{
+  dotfiles.yazi.enable = true;
+}

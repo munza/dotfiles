@@ -1,6 +1,7 @@
 # AeroSpace tiling window manager, started at login. Defaults are AeroSpace's
 # own core bindings: alt to focus, alt-shift to move, alt-<n> for workspaces
-# 1-9, and alt-shift-; for a service mode whose actions return to main.
+# 1-9, alt-shift-; for a service mode whose actions return to main, and small
+# gaps between windows.
 #
 # AeroSpace drops all its built-in defaults once a config file exists, so the
 # defaults live here; change single bindings from the host, e.g.
@@ -26,6 +27,12 @@ flake.lib.mkModule {
     {
       programs.aerospace.settings = {
         config-version = 2;
+
+        # Small gaps between windows.
+        gaps.inner = {
+          horizontal = 8;
+          vertical = 8;
+        };
 
         mode.main.binding = {
           alt-slash = "layout tiles horizontal vertical";

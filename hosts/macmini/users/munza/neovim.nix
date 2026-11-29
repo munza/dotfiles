@@ -1,7 +1,9 @@
-# Neovim's config is hosts/macmini/config/nvim; this adds the language servers
+# Neovim's config is config/nvim at the repo root; this adds the language servers
 # and formatters it uses, on top of the module's Lua and Nix tools.
 { pkgs, ... }:
 {
+  dotfiles.neovim.enable = true;
+
   programs.neovim.extraPackages = with pkgs; [
     # Shell
     bash-language-server

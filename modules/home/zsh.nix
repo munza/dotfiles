@@ -1,5 +1,6 @@
 # Zsh, managed by home-manager so other tools (direnv, starship, fzf, ...) hook
-# into it. Defaults add suggestions, highlighting and shared history.
+# into it. Defaults add suggestions, highlighting and shared history, coloured
+# man pages, and ~/.local/bin on PATH.
 { flake, ... }:
 flake.lib.mkModule {
   name = "zsh";
@@ -55,5 +56,10 @@ flake.lib.mkModule {
 
       # Completions for tools that don't ship their own.
       home.packages = [ pkgs.zsh-completions ];
+
+      # Man pages in colour: bold in magenta, underlined in green.
+      home.sessionVariables.MANPAGER = "less -R --use-color -Dd+B -Du+G";
+      # Where installers like Claude Code's and `uv tool` put commands.
+      home.sessionPath = [ "$HOME/.local/bin" ];
     };
 }

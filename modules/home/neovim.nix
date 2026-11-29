@@ -1,7 +1,8 @@
-# Neovim with a plain Lua config: <configDir>/nvim in your repo, linked to
-# ~/.config/nvim so you edit it in place and just restart nvim. Plugins are
-# managed by Neovim's own vim.pack (lockfile kept next to init.lua); language
-# servers and formatters come from Nix, on Neovim's PATH only.
+# Neovim with a plain Lua config: config/nvim in your repo (shared or the
+# host's), linked to ~/.config/nvim so you edit it in place and just restart
+# nvim. Plugins are managed by Neovim's own vim.pack (lockfile kept next to
+# init.lua); language servers and formatters come from Nix, on Neovim's PATH
+# only.
 #
 # Defaults add what editing Lua and Nix needs, plus tree-sitter and ripgrep
 # for parsers and search; ripgrep includes hidden files, so the file and grep

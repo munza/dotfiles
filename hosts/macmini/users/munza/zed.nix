@@ -1,9 +1,5 @@
 # Zed with vim mode and a space leader, on top of the module's defaults.
-{
-  config,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 let
   # q closes a panel while you're in it.
   closeWithQ = context: action: {
@@ -12,6 +8,8 @@ let
   };
 in
 {
+  dotfiles.zed.enable = true;
+
   # Zed is the Homebrew cask (see the module), so tools go on the shell's PATH.
   home.packages = [ pkgs.stylua ]; # For the Lua formatter below.
 
@@ -117,21 +115,18 @@ in
 
   programs.zed-editor.userSettings = {
     theme = {
-      mode = "system";
       light = "Dayfox - opaque";
       dark = "Terafox - opaque";
     };
-    ui_font_family = config.dotfiles.fonts.mono.name;
-    ui_font_size = 16;
+    # Maple Mono from the fonts module, with JetBrains Mono for any glyph it lacks.
+    buffer_font_family = "Maple Mono NF";
+    ui_font_family = "Maple Mono NF";
+    buffer_font_fallbacks = [ "JetBrainsMono Nerd Font Mono" ];
+    ui_font_fallbacks = [ "JetBrainsMono Nerd Font Mono" ];
     buffer_font_size = 15;
     agent_ui_font_size = 16;
     agent_buffer_font_size = 15;
     use_system_window_tabs = true;
-    show_whitespaces = "trailing";
-    indent_guides = {
-      enabled = true;
-      coloring = "indent_aware";
-    };
 
     vim_mode = true;
     vim = {
@@ -148,25 +143,11 @@ in
     };
 
     tab_size = 2;
-    format_on_save = "on";
-    vertical_scroll_margin = 4;
-    horizontal_scroll_margin = 8;
-    colorize_brackets = true;
     code_lens = "menu";
     toolbar.code_actions = true;
-    show_signature_help_after_edits = false;
-    auto_signature_help = false;
-    show_edit_predictions = true;
-
-    redact_private_values = true;
     session.trust_all_worktrees = true;
-
-    cli_default_open_behavior = "existing_window";
-    gutter.line_numbers = true;
-    status_bar.show_active_file = false;
-    debugger.dock = "bottom";
-    terminal.dock = "bottom";
     file_finder.modal_max_width = "large";
+    # Replaces Zed's list, so its entries are repeated here.
     file_scan_exclusions = [
       "**/.git"
       "**/.svn"
@@ -184,40 +165,17 @@ in
     ];
 
     project_panel = {
-      hide_hidden = false;
-      hide_gitignore = false;
       hide_root = true;
       folder_indicator = "chevron";
-      file_icons = true;
-      entry_spacing = "comfortable";
-      git_status_indicator = true;
-      diagnostic_badges = true;
-      show_diagnostics = "errors";
       auto_fold_dirs = false;
     };
 
-    git.inline_blame.enabled = true;
-    git_panel = {
-      collapse_untracked_diff = true;
-      show_count_badge = true;
-      diff_stats = true;
-      file_icons = true;
-      tree_view = true;
-      dock = "right";
-    };
-
-    tabs = {
-      file_icons = true;
-      git_status = true;
-      show_diagnostics = "errors";
-    };
-
     edit_predictions = {
-      model = "subtle";
       provider = "copilot";
+      # Shown only while holding alt.
+      mode = "subtle";
     };
     agent = {
-      dock = "left";
       use_modifier_to_send = true;
       single_file_review = true;
       agent_follow = true;

@@ -25,4 +25,7 @@ flake.lib.mkModule {
       # The same docker colima uses; nixpkgs wraps it with compose and buildx.
       home.packages = [ config.services.colima.dockerPackage ];
     };
+
+  # Rosetta runs amd64 images at near-native speed on Apple Silicon.
+  defaults.services.colima.profiles.default.settings.rosetta = true;
 }

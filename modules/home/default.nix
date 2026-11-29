@@ -5,6 +5,7 @@
   imports = [
     flake.modules.common.user
     flake.homeModules.aerospace
+    flake.homeModules.agents
     flake.homeModules.btop
     flake.homeModules.clamav
     flake.homeModules.colima
@@ -22,11 +23,13 @@
     flake.homeModules.nh
     flake.homeModules.neovim
     flake.homeModules.nix-index
+    flake.homeModules.opencode
     flake.homeModules.pi
     flake.homeModules.secrets-env
     flake.homeModules.secrets-sops
-    flake.homeModules.skills
     flake.homeModules.starship
+    flake.homeModules.tinycast
+    flake.homeModules.tree
     flake.homeModules.yazi
     flake.homeModules.zed
     flake.homeModules.zoxide

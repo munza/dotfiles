@@ -40,7 +40,7 @@
   #     programs.git.ignores = [ "*.swp" ];             # merge: added to the defaults
   #     dotfiles.zsh.defaults = false;                  # override: bare zsh, then
   #     programs.zsh.autosuggestion.enable = true;      #   only what you set here
-  #     dotfiles.fonts.mono = { name = "FiraCode Nerd Font Mono"; package = pkgs.nerd-fonts.fira-code; };
+  #     home.packages = [ pkgs.nerd-fonts.fira-code ];  # merge: added to the fonts
   #   };
   # Darwin modules work the same way here directly, e.g. dotfiles.system.defaults = false;
 

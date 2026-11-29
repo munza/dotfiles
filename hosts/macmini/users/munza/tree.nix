@@ -1,0 +1,3 @@
+{
+  dotfiles.tree.enable = true;
+}

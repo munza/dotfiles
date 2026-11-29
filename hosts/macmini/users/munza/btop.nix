@@ -1,0 +1,3 @@
+{
+  dotfiles.btop.enable = true;
+}
