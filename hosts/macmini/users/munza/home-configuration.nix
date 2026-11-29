@@ -3,6 +3,8 @@
   imports = [
     ./aerospace.nix
     ./agents.nix
+    ./atuin.nix
+    ./bat.nix
     ./btop.nix
     ./claude-code.nix
     ./clamav.nix
@@ -10,6 +12,7 @@
     ./ghostty.nix
     ./git.nix
     ./herdr.nix
+    ./jujutsu.nix
     ./lazygit.nix
     ./neovim.nix
     ./opencode.nix

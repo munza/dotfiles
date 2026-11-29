@@ -1,6 +1,6 @@
 # Neovim's config is config/nvim at the repo root; this adds the language servers
-# and formatters it uses, on top of the module's Lua and Nix tools. gopls and
-# rust-analyzer come with the Go and Rust toolchains in system/packages.nix.
+# and formatters it uses, on top of the module's Lua and Nix tools. Go and Rust
+# language servers come from each project's dev shell, with their toolchains.
 { pkgs, ... }:
 {
   dotfiles.neovim.enable = true;

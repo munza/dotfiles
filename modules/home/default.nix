@@ -6,6 +6,8 @@
     flake.modules.common.user
     flake.homeModules.aerospace
     flake.homeModules.agents
+    flake.homeModules.atuin
+    flake.homeModules.bat
     flake.homeModules.btop
     flake.homeModules.casks
     flake.homeModules.claude-code
@@ -21,15 +23,19 @@
     flake.homeModules.glab
     flake.homeModules.git
     flake.homeModules.herdr
+    flake.homeModules.jujutsu
     flake.homeModules.lazygit
     flake.homeModules.nh
     flake.homeModules.neovim
     flake.homeModules.nix-index
     flake.homeModules.opencode
     flake.homeModules.pi
+    flake.homeModules.ripgrep
     flake.homeModules.secrets-env
     flake.homeModules.secrets-sops
+    flake.homeModules.ssh
     flake.homeModules.starship
+    flake.homeModules.tealdeer
     flake.homeModules.tinycast
     flake.homeModules.tree
     flake.homeModules.yazi

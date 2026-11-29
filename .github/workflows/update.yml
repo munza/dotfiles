@@ -1,4 +1,4 @@
-# Weekly input updates. The PR's flake.lock diff is the change to review; a PR
+# Weekly input and tap formula updates. The PR's diff is the change to review; a PR
 # only opens if every host still builds with the new inputs.
 name: Update flake inputs
 
@@ -28,6 +28,9 @@ jobs:
       - name: Update all inputs
         run: nix flake update
 
+      - name: Update tap formulae
+        run: nix shell --inputs-from . nixpkgs#jq -c modules/darwin/homebrew/tap/update.sh
+
       - name: Build every host
         run: nix flake check --all-systems
 
@@ -36,8 +39,9 @@ jobs:
         with:
           branch: chore/update-flake-inputs
           delete-branch: true
-          title: Update flake inputs
-          commit-message: Update flake.lock
+          title: Update flake inputs and tap formulae
+          commit-message: Update flake.lock and tap formulae
           body: |
-            Weekly `nix flake update`. The `flake.lock` diff is the change to review;
+            Weekly `nix flake update`, plus the tap formulae bumped to their latest
+            release. The `flake.lock` and formula diffs are the change to review;
             every host already built with these inputs.

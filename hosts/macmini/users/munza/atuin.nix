@@ -1,0 +1,3 @@
+{
+  dotfiles.atuin.enable = true;
+}

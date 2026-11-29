@@ -28,9 +28,10 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 │   │   └── system.nix         # Touch ID for sudo, firewall, no guest login
 │   └── home/                  # one module per tool, shared across hosts
 │       ├── zsh.nix  git.nix  gh.nix  glab.nix  starship.nix  fzf.nix  zoxide.nix  eza.nix
-│       ├── direnv.nix  nix-index.nix  nh.nix  fonts.nix
+│       ├── direnv.nix  nix-index.nix  nh.nix  fonts.nix  bat.nix  ripgrep.nix  tealdeer.nix
 │       ├── ghostty.nix  zed.nix  neovim.nix  aerospace.nix  herdr.nix  colima.nix
 │       ├── yazi.nix  lazygit.nix  btop.nix  clamav.nix  tree.nix  tinycast.nix
+│       ├── atuin.nix  jujutsu.nix  ssh.nix
 │       ├── pi.nix  opencode.nix  claude-code.nix   # AI coding agents
 │       ├── agents.nix         # agent rules and skills, refreshed on every switch
 │       ├── secrets-env.nix    # secrets for one Mac — a local env file
@@ -59,6 +60,7 @@ On by default — turn one off with `dotfiles.<name>.enable = false`:
 - **glab** — GitLab CLI
 - **starship** — a two-line prompt with Nerd Font icons; or, with `dotfiles.starship.defaults = false`, from an editable `config/starship.toml`
 - **fzf, zoxide, eza** — fuzzy finding, jumping to directories, a better `ls` (`ll`)
+- **bat, ripgrep, tealdeer** — `cat` with highlighting that follows light and dark mode, `rg` that searches hidden files but not `.git`, `tldr` pages kept up to date
 - **direnv** — per-project environments, cached with nix-direnv
 - **nix-index** — tells you which package has a missing command; `, <command>` runs it without installing
 - **nh** — rebuild with a package diff and a confirm
@@ -73,6 +75,9 @@ Opt in with `dotfiles.<name>.enable = true`:
 - **colima** — Docker in a lightweight VM, with `docker`, `docker compose` and `docker buildx`
 - **yazi**, **lazygit**, **btop** — file manager, git TUI, resource monitor
 - **tree** — directory listings; `tree` shows dotfiles and skips `.git`
+- **atuin** — searchable shell history on Ctrl-R, with optional encrypted sync between Macs
+- **jujutsu** — `jj`, a Git-compatible VCS with no staging area and undo for everything
+- **ssh** — `~/.ssh/config` from Nix, keys added to the agent with passphrases in the keychain
 - **clamav** — on-demand virus scans (`clam-update`, `clam-scan`)
 - **tinycast** — links Tinycast's settings file from the host's `config/`
 

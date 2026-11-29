@@ -1,10 +1,11 @@
 # Not in homebrew/core yet. To bump: version and sha256 for macos-aarch64 from
-# https://releases.herdr.dev/core/latest.json (`brew livecheck` shows if one is due).
+# https://releases.herdr.dev/core/latest.json; ../update.sh does it, and the
+# weekly update workflow runs that.
 class HerdrCore < Formula
   desc "Terminal runtime for coding agents (hc)"
   homepage "https://herdr.dev/"
-  url "https://releases.herdr.dev/core/0.1.16/herdr-core-macos-aarch64.tar.gz"
-  sha256 "698d8f0c44f4e4b15fec174d52a39d57a014cfd71added44b53a0753b469d0fd"
+  url "https://releases.herdr.dev/core/0.1.22/herdr-core-macos-aarch64.tar.gz"
+  sha256 "90798daadefa8d126b90ef0bcdbe9c7dda9c6cfbf011a247065ab5da348f350e"
   license "Apache-2.0"
 
   livecheck do

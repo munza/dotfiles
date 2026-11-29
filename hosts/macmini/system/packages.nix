@@ -9,11 +9,8 @@
     jq
     yq-go # jq for YAML and TOML
     gping
-    tealdeer
     watchexec # rerun a command on file changes
     hyperfine # benchmark commands
-    bat
-    ripgrep
     dust
     duf
     procs
@@ -31,21 +28,10 @@
     openssl
     pkgconf
 
-    # Languages and their tools
-    beamPackages.elixir_1_20
-    go
-    golangci-lint
-    gopls
-    gotools
-    delve
+    # Languages that agents, skills and MCP servers run with (node, npx, uv).
+    # Other toolchains (Go, Rust, Elixir) come from each project's dev shell.
     python3
     uv
-    rustc
-    cargo
-    clippy
-    rustfmt
-    rust-analyzer
-    cargo-watch
     nodejs
 
     # Security and local AI
