@@ -178,7 +178,6 @@ in
     agent = {
       use_modifier_to_send = true;
       single_file_review = true;
-      agent_follow = true;
     };
 
     languages.Lua.formatter.external = {

@@ -6,16 +6,17 @@
 # by one, not the folder: OpenCode installs plugin dependencies (node_modules,
 # package.json) next to them, and those stay out of the repo. Global rules come
 # from ~/.claude/CLAUDE.md, which OpenCode reads when it has no AGENTS.md.
-# The opencode package itself is installed in the host's darwin-configuration.
-{ flake, ... }:
+{ flake, inputs, ... }:
 flake.lib.mkModule {
   name = "opencode";
   description = "the OpenCode coding agent";
   enable = false;
 
   glue =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
+      # From llm-agents: prebuilt, updated with flake inputs.
+      home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode ];
       dotfiles.configLinks = map (f: "opencode/${f}") (config.lib.dotfiles.files "opencode");
     };
 

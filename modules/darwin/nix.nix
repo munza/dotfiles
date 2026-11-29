@@ -1,5 +1,5 @@
 # Nix itself: flakes on. Defaults add weekly garbage collection of anything
-# older than 30 days and hard-linking of identical files.
+# older than 30 days, hard-linking of identical files, and no dirty-tree warning.
 # Skipped when nix-darwin doesn't manage Nix (nix.enable = false, e.g. Determinate Nix).
 { flake, ... }:
 flake.lib.mkModule {
@@ -25,5 +25,7 @@ flake.lib.mkModule {
       };
       # Not nix.settings.auto-optimise-store, which can corrupt the store on macOS.
       nix.optimise.automatic = true;
+      # No "Git tree is dirty" warning on every command while you edit the repo.
+      nix.settings.warn-dirty = false;
     };
 }

@@ -10,6 +10,5 @@
       "JetBrainsMono Nerd Font Mono"
     ];
     font-size = 15;
-    font-feature = "+calt,+liga,+dlig,+ss01,+ss02,+ss03,+ss04,+ss05";
   };
 }

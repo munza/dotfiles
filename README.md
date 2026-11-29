@@ -31,10 +31,11 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 │       ├── direnv.nix  nix-index.nix  nh.nix  fonts.nix
 │       ├── ghostty.nix  zed.nix  neovim.nix  aerospace.nix  herdr.nix  colima.nix
 │       ├── yazi.nix  lazygit.nix  btop.nix  clamav.nix  tree.nix  tinycast.nix
-│       ├── pi.nix  opencode.nix   # AI coding agents
+│       ├── pi.nix  opencode.nix  claude-code.nix   # AI coding agents
 │       ├── agents.nix         # agent rules and skills, refreshed on every switch
 │       ├── secrets-env.nix    # secrets for one Mac — a local env file
 │       ├── secrets-sops.nix   # secrets shared by several Macs — sops in the repo
+│       ├── casks.nix          # dotfiles.casks — Homebrew casks a module needs
 │       └── config-links.nix   # links config/ files into ~/.config, the host's over the shared
 └── hosts/
     ├── example/               # copy this to make your own host
@@ -43,6 +44,7 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
     │   └── config/            # its own editable files, over the shared ones: ghostty, nvim
     └── macmini/               # my Mac Mini (aarch64-darwin)
         ├── darwin-configuration.nix
+        ├── system/            # packages, Homebrew apps, macOS preferences, hotkeys
         ├── users/munza/       # home-manager config, one file per tool
         └── config/            # its own editable files: TinyCast's settings
 ```
@@ -78,6 +80,7 @@ AI coding agents, also opt in:
 
 - **pi** — the Pi coding agent; settings merged into its writable `settings.json`, packages installed on change
 - **opencode** — the OpenCode coding agent, with every file in `config/opencode/` linked into `~/.config/opencode`
+- **claude-code** — Claude Code, with its own `settings.json` left writable
 - **agents** — rules and skills for pi and Claude Code: links `config/AGENTS.md` as their global rules and `config/skills/` as skills, and installs `dotfiles.agents.skills`, refreshed from their repos on every switch
 
 On the system side: Nix with flakes and garbage collection, Homebrew installed for you, and Touch ID for `sudo` (inside tmux and herdr too), firewall on, no guest login.

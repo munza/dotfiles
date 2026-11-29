@@ -24,6 +24,7 @@ flake.lib.mkModule {
       };
       # nixpkgs names the CLI zeditor, since another program is called zed.
       home.shellAliases.zed = lib.mkIf (config.programs.zed-editor.package != null) "zeditor";
+      dotfiles.casks = lib.mkIf (config.programs.zed-editor.package == null) [ "zed" ];
     };
 
   defaults =

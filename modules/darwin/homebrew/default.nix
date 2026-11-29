@@ -21,10 +21,10 @@ flake.lib.mkModule {
         # Puts brew and the apps it installs on PATH.
         enableZshIntegration = true;
         taps = [ "dotfiles/tap" ];
-        # The zed home module uses the cask unless a user picked a Nix package.
-        casks = lib.optional (lib.any (
-          home: home.dotfiles.zed.enable && home.programs.zed-editor.package == null
-        ) (lib.attrValues config.home-manager.users)) "zed";
+        # Casks home modules ask for (dotfiles.casks), for every user.
+        casks = lib.unique (
+          lib.concatMap (home: home.dotfiles.casks) (lib.attrValues config.home-manager.users)
+        );
       };
       # enableZshIntegration only covers interactive shells; login items
       # such as the arc menu run `zsh -lc` and need it too.

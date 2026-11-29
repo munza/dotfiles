@@ -36,6 +36,13 @@ flake.lib.mkModule {
         fetch.prune = true;
         # Conflicts also show the common ancestor, without repeating identical lines.
         merge.conflictStyle = "zdiff3";
+        # Remembers how you resolved a conflict and reuses it next time.
+        rerere.enabled = true;
+        # Rebase stashes uncommitted changes first, and moves stacked branches along.
+        rebase.autoStash = true;
+        rebase.updateRefs = true;
+        diff.algorithm = "histogram";
+        help.autocorrect = "prompt";
         log.date = "iso";
         log.decorate = "full";
 

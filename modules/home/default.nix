@@ -7,6 +7,8 @@
     flake.homeModules.aerospace
     flake.homeModules.agents
     flake.homeModules.btop
+    flake.homeModules.casks
+    flake.homeModules.claude-code
     flake.homeModules.clamav
     flake.homeModules.colima
     flake.homeModules.config-links

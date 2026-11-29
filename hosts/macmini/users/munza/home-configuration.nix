@@ -4,9 +4,11 @@
     ./aerospace.nix
     ./agents.nix
     ./btop.nix
+    ./claude-code.nix
     ./clamav.nix
     ./colima.nix
     ./ghostty.nix
+    ./git.nix
     ./herdr.nix
     ./lazygit.nix
     ./neovim.nix
