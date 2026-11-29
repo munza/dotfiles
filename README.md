@@ -30,8 +30,8 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 │       ├── zsh.nix  git.nix  gh.nix  glab.nix  starship.nix  fzf.nix  zoxide.nix  eza.nix
 │       ├── direnv.nix  nix-index.nix  nh.nix  fonts.nix
 │       ├── ghostty.nix  zed.nix  neovim.nix  aerospace.nix  herdr.nix  colima.nix
-│       ├── yazi.nix  lazygit.nix  btop.nix  clamav.nix
-│       ├── pi.nix             # AI coding agent
+│       ├── yazi.nix  lazygit.nix  btop.nix  clamav.nix  tree.nix  tinycast.nix
+│       ├── pi.nix  opencode.nix   # AI coding agents
 │       ├── agents.nix         # agent rules and skills, refreshed on every switch
 │       ├── secrets-env.nix    # secrets for one Mac — a local env file
 │       ├── secrets-sops.nix   # secrets shared by several Macs — sops in the repo
@@ -77,6 +77,7 @@ Opt in with `dotfiles.<name>.enable = true`:
 AI coding agents, also opt in:
 
 - **pi** — the Pi coding agent; settings merged into its writable `settings.json`, packages installed on change
+- **opencode** — the OpenCode coding agent, with every file in `config/opencode/` linked into `~/.config/opencode`
 - **agents** — rules and skills for pi and Claude Code: links `config/AGENTS.md` as their global rules and `config/skills/` as skills, and installs `dotfiles.agents.skills`, refreshed from their repos on every switch
 
 On the system side: Nix with flakes and garbage collection, Homebrew installed for you, and Touch ID for `sudo` (inside tmux and herdr too), firewall on, no guest login.
@@ -160,7 +161,7 @@ A host is two files:
 - `hosts/<mac-name>/darwin-configuration.nix` — the machine: Homebrew apps, macOS settings
 - `hosts/<mac-name>/users/<login>.nix` — your home: which apps are on, and their settings
 
-The user file can also be a folder, with a `home-configuration.nix` and one file per tool — that's how [`hosts/macmini`](hosts/macmini/users/munza) is laid out.
+The user file can also be a folder, with a `home-configuration.nix` that imports one file per tool — that's how [`hosts/macmini`](hosts/macmini/users/munza) is laid out. Each tool's file turns it on and holds its settings, so dropping the import turns the tool off.
 
 ```nix
 # darwin-configuration.nix
