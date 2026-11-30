@@ -31,6 +31,10 @@
       flake = false;
     };
 
+    # Declarative disk partitioning, for hosts/homelab's install.
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
+
     blueprint.url = "github:numtide/blueprint";
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -42,7 +46,7 @@
     inputs:
     inputs.blueprint {
       inherit inputs;
-      # No Linux host; x86_64-linux exists so CI can build checks on a Linux runner.
+      # x86_64-linux for hosts/homelab, and so CI can build checks on a Linux runner.
       systems = [
         "aarch64-darwin"
         "x86_64-linux"
