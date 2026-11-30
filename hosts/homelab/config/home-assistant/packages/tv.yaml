@@ -30,14 +30,27 @@ automation:
           - unavailable
           - unknown
     actions:
-      # Let the TV finish starting up before opening the app.
-      - delay: "00:00:05"
       # The dashboard's TV app (github.com/munza/tv-dashboard, tv-app/),
       # sideloaded in Developer Mode; it loads http://192.168.2.18:8090.
+      # Opened right away; a TV that's still starting may ignore that, so it's
+      # tried once more if the app isn't on screen 3 seconds later.
       - action: webostv.command
+        continue_on_error: true
         target:
           entity_id: media_player.living_room_lg_webos_tv
         data:
           command: system.launcher/launch
           payload:
             id: io.github.munza.tvdashboard
+      - delay: "00:00:03"
+      - if:
+          - condition: template
+            value_template: "{{ state_attr('media_player.living_room_lg_webos_tv', 'source') != 'Dashboard' }}"
+        then:
+          - action: webostv.command
+            target:
+              entity_id: media_player.living_room_lg_webos_tv
+            data:
+              command: system.launcher/launch
+              payload:
+                id: io.github.munza.tvdashboard
