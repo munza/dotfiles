@@ -45,6 +45,14 @@ in
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
 
+  # Reachable as `homelab` on the tailnet. Joined once by hand with
+  # `sudo tailscale up`; the login is kept in /var/lib/tailscale. The port
+  # lets devices connect directly rather than through Tailscale's relays.
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
+
   services.openssh = {
     enable = true;
     openFirewall = true;

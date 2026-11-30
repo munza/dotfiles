@@ -204,7 +204,7 @@ homelab-switch    # build on the server, show the package diff, switch on yes
 ssh homelab       # log in
 ```
 
-`homelab-switch` is `nh os switch` with `--target-host` and `--build-host` set to the server; both it and the `homelab` SSH entry are in [`hosts/macmini/users/munza/homelab.nix`](hosts/macmini/users/munza/homelab.nix).
+`homelab-switch` is `nh os switch` with `--target-host` and `--build-host` set to the server; both it and the `homelab` SSH entry are in [`hosts/macmini/users/munza/homelab.nix`](hosts/macmini/users/munza/homelab.nix). The entry uses the server's [Tailscale](https://tailscale.com) name, so both work away from home; after the install, join it once with `ssh munza@<ip> sudo tailscale up`, and turn off its key expiry in the Tailscale admin console.
 
 ## Configuration Guide
 

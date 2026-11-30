@@ -3,9 +3,10 @@
 #   homelab-switch    build on the homelab, show the package diff, switch on yes
 { config, ... }:
 {
-  # A DHCP reservation in the router keeps this address.
+  # Its Tailscale name (MagicDNS), so this works away from home too. On the
+  # LAN without Tailscale: ssh munza@192.168.2.18.
   programs.ssh.settings."homelab" = {
-    HostName = "192.168.2.18";
+    HostName = "homelab";
     User = "munza";
   };
 
