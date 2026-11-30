@@ -11,5 +11,10 @@
     defaultNetwork.settings.dns_enabled = true;
   };
 
+  # Podman's own DNS for container names listens on 1153 instead of 53, which
+  # AdGuard Home needs; containers' queries to port 53 are redirected to it.
+  virtualisation.containers.containersConf.settings.network.dns_bind_port = 1153;
+  networking.firewall.interfaces."podman+".allowedUDPPorts = [ 1153 ];
+
   virtualisation.oci-containers.backend = "podman";
 }

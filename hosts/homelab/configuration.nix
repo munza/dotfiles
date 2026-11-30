@@ -21,6 +21,7 @@ in
     ./containers.nix
     ./disko.nix
     ./hardware.nix
+    ./services/adguard.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
