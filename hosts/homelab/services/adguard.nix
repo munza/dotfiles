@@ -51,4 +51,22 @@
     allowedUDPPorts = [ 53 ];
     interfaces.tailscale0.allowedTCPPorts = [ 3000 ];
   };
+
+  services.homepage-dashboard.services = [
+    {
+      Network = [
+        {
+          "AdGuard Home" = {
+            href = "http://homelab:3000";
+            description = "Ad and tracker blocking";
+            icon = "adguard-home.svg";
+            widget = {
+              type = "adguard";
+              url = "http://localhost:3000";
+            };
+          };
+        }
+      ];
+    }
+  ];
 }
