@@ -23,6 +23,7 @@ in
     ./hardware.nix
     ./services/adguard.nix
     ./services/cockpit.nix
+    ./services/home-assistant.nix
     ./services/homepage.nix
   ];
 
