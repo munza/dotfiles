@@ -41,6 +41,35 @@ in
     };
   };
 
+  # The TV runs the dashboard as a sideloaded app, which needs Developer Mode;
+  # LG ends a Developer Mode session after about 50 hours unless it's renewed,
+  # and then the app is removed. The session token is personal, so it lives
+  # only here, in /var/lib/tv-devmode/token (from the TV's
+  # /var/luna/preferences/devmode_enabled; it changes if Developer Mode is
+  # turned off and on again).
+  systemd.services.tv-devmode-keepalive = {
+    description = "Renew the TV's Developer Mode session";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      LoadCredential = "token:/var/lib/tv-devmode/token";
+      DynamicUser = true;
+    };
+    script = ''
+      ${lib.getExe pkgs.curl} --fail --silent --show-error --max-time 30 \
+        --url "https://developer.lge.com/secure/ResetDevModeSession.dev?sessionToken=$(cat "$CREDENTIALS_DIRECTORY/token")"
+    '';
+  };
+  systemd.timers.tv-devmode-keepalive = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 00/12:00:00";
+      RandomizedDelaySec = "1h";
+      Persistent = true;
+    };
+  };
+
   networking.firewall = {
     interfaces.tailscale0.allowedTCPPorts = [ port ];
     # The TV can't run Tailscale, so it alone gets in from the LAN.

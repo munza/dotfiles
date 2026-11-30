@@ -20,17 +20,24 @@ automation:
   - id: "1796047898769"
     alias: Open the dashboard on the TV
     triggers:
+      # From off to anything else: on the remote the TV goes straight to
+      # "playing" (whatever was on screen), not "on".
       - trigger: state
         entity_id: media_player.living_room_lg_webos_tv
         from: "off"
-        to: "on"
+        not_to:
+          - "off"
+          - unavailable
+          - unknown
     actions:
-      # Let the TV finish starting up before opening the browser.
+      # Let the TV finish starting up before opening the app.
       - delay: "00:00:05"
+      # The dashboard's TV app (github.com/munza/tv-dashboard, tv-app/),
+      # sideloaded in Developer Mode; it loads http://192.168.2.18:8090.
       - action: webostv.command
         target:
           entity_id: media_player.living_room_lg_webos_tv
         data:
-          command: system.launcher/open
+          command: system.launcher/launch
           payload:
-            target: http://192.168.2.18:8090
+            id: io.github.munza.tvdashboard
