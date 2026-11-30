@@ -12,11 +12,13 @@
     ./ghostty.nix
     ./git.nix
     ./herdr.nix
+    ./homelab.nix
     ./jujutsu.nix
     ./lazygit.nix
     ./neovim.nix
     ./opencode.nix
     ./pi.nix
+    ./ssh.nix
     ./tinycast.nix
     ./tree.nix
     ./yazi.nix

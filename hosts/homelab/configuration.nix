@@ -4,7 +4,7 @@
 # Hardware is in hardware.nix, the disk layout in disko.nix. Wi-Fi credentials
 # aren't in the repo: the install
 # copies a NetworkManager profile into /etc/NetworkManager/system-connections.
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 let
   # The Mac's key, for logging in and deploying.
   macmini = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIClmjQYW71nH0UVWGcHfjlPhUFIm2MJ6ql54SQUk8SWJ";
@@ -69,6 +69,9 @@ in
     options = "--delete-older-than 30d";
   };
   nix.optimise.automatic = true;
+
+  # For the package diff that `nh os switch` from the Mac shows before switching.
+  environment.systemPackages = [ pkgs.dix ];
 
   # Set once at install time; never bump on upgrade.
   system.stateVersion = "27.05";
