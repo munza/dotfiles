@@ -4,13 +4,19 @@
 # Hardware is in hardware.nix, the disk layout in disko.nix. Wi-Fi credentials
 # aren't in the repo: the install
 # copies a NetworkManager profile into /etc/NetworkManager/system-connections.
-{ inputs, pkgs, ... }:
+{
+  flake,
+  inputs,
+  pkgs,
+  ...
+}:
 let
   # The Mac's key, for logging in and deploying.
   macmini = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIClmjQYW71nH0UVWGcHfjlPhUFIm2MJ6ql54SQUk8SWJ";
 in
 {
   imports = [
+    flake.nixosModules.default
     inputs.disko.nixosModules.disko
     ./disko.nix
     ./hardware.nix
@@ -18,6 +24,12 @@ in
 
   nixpkgs.hostPlatform = "x86_64-linux";
   networking.hostName = "homelab";
+
+  dotfiles.user = {
+    fullName = "Tawsif Aqib";
+    email = "hello@tawsifaqib.com";
+  };
+
   time.timeZone = "Europe/Amsterdam";
 
   boot.loader.systemd-boot = {
@@ -45,7 +57,6 @@ in
 
   users.users.munza = {
     isNormalUser = true;
-    description = "Tawsif Aqib";
     extraGroups = [
       "wheel"
       "networkmanager"

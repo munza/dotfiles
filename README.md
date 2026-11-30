@@ -20,12 +20,15 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
 ├── checks/                    # tests for lib and the secrets modules
 ├── config/                    # editable files every host links: Neovim, OpenCode, AGENTS.md, skills
 ├── modules/
-│   ├── common/user.nix        # dotfiles.user — name and email, shared by both sides
+│   ├── common/
+│   │   ├── user.nix           # dotfiles.user — name and email, shared by both sides
+│   │   └── home.nix           # home-manager for the host's user, shared by darwin and NixOS
 │   ├── darwin/
 │   │   ├── default.nix        # entry point a host imports
 │   │   ├── nix.nix            # flakes, garbage collection, store optimisation
 │   │   ├── homebrew/          # Homebrew via nix-homebrew; undeclared apps left alone; tap/ for formulae it lacks
 │   │   └── system.nix         # Touch ID for sudo, firewall, no guest login
+│   ├── nixos/default.nix      # entry point a NixOS host imports: /home, zsh as login shell
 │   └── home/                  # one module per tool, shared across hosts
 │       ├── zsh.nix  git.nix  gh.nix  glab.nix  starship.nix  fzf.nix  zoxide.nix  eza.nix
 │       ├── direnv.nix  nix-index.nix  nh.nix  fonts.nix  bat.nix  ripgrep.nix  tealdeer.nix
@@ -51,7 +54,8 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
     └── homelab/               # my home server, a Minisforum UM790 Pro (x86_64-linux, NixOS)
         ├── configuration.nix  # boot, Wi-Fi, key-only SSH, the user, Nix
         ├── hardware.nix       # from nixos-generate-config, without file systems
-        └── disko.nix          # the NVMe: EFI + ext4, created by the install
+        ├── disko.nix          # the NVMe: EFI + ext4, created by the install
+        └── users/munza.nix    # home-manager: the shell and CLI tools, for working over SSH
 ```
 
 ## What You Get
