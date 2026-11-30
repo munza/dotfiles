@@ -1,0 +1,23 @@
+# Home Assistant's main config, from hosts/homelab/config/home-assistant in the
+# dotfiles and mounted read-only into the container. Edit it here and run
+# homelab-switch.
+#
+# What's set up in the UI still works and stays in /var/lib/home-assistant:
+# automations.yaml, scripts.yaml and scenes.yaml below. Automations kept in
+# the repo live in packages/ instead; they show in the UI but are edited here.
+# Values that shouldn't be public (like the TV's MAC) are `!secret <name>`,
+# read from secrets.yaml, which exists only on the homelab.
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+homeassistant:
+  packages: !include_dir_named packages
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

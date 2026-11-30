@@ -11,6 +11,9 @@
     networks = [ "host" ];
     volumes = [
       "/var/lib/home-assistant:/config"
+      # The main config and the automations kept in this repo, read-only.
+      "${../config/home-assistant/configuration.yaml}:/config/configuration.yaml:ro"
+      "${../config/home-assistant/packages}:/config/packages:ro"
       # Bluetooth, through the host's BlueZ.
       "/run/dbus:/run/dbus:ro"
     ];

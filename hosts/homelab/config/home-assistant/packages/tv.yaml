@@ -1,0 +1,36 @@
+# The living room TV (LG webOS, integration "LG webOS TV").
+#
+# Needs in secrets.yaml on the homelab: tv_mac, the TV's MAC address.
+automation:
+  # webOS turns its network off when the TV is off, so power on goes through
+  # Wake on LAN ("Turn on via Wi-Fi" must be on in the TV's settings).
+  # IDs carried over from when these were made in the UI, so the entities
+  # keep their names (automation.turn_on_the_tv, ..._open_the_dashboard_on_the_tv).
+  - id: "1796040912057"
+    alias: Turn on the TV
+    triggers:
+      - trigger: webostv.turn_on
+        entity_id: media_player.living_room_lg_webos_tv
+    actions:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: !secret tv_mac
+
+  # Shows the TV dashboard (services/tv-dashboard.nix) whenever the TV comes on.
+  - id: "1796047898769"
+    alias: Open the dashboard on the TV
+    triggers:
+      - trigger: state
+        entity_id: media_player.living_room_lg_webos_tv
+        from: "off"
+        to: "on"
+    actions:
+      # Let the TV finish starting up before opening the browser.
+      - delay: "00:00:05"
+      - action: webostv.command
+        target:
+          entity_id: media_player.living_room_lg_webos_tv
+        data:
+          command: system.launcher/open
+          payload:
+            target: http://192.168.2.18:8090
