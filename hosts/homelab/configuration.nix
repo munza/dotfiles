@@ -25,6 +25,7 @@ in
     ./services/cockpit.nix
     ./services/home-assistant.nix
     ./services/homepage.nix
+    ./services/tv-dashboard.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";

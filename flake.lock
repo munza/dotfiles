@@ -292,7 +292,8 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "sops-nix": "sops-nix",
-        "treefmt-nix": "treefmt-nix_2"
+        "treefmt-nix": "treefmt-nix_2",
+        "tv-dashboard": "tv-dashboard"
       }
     },
     "sops-nix": {
@@ -383,6 +384,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tv-dashboard": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796047356,
+        "narHash": "sha256-rmwLTkFBxxrEJBk1P6SvOoQq1Xhc3Yb8Y36CnEPAAME=",
+        "owner": "munza",
+        "repo": "tv-dashboard",
+        "rev": "f8fdab6054ac2f7ed61d9952bb4880ba04617ee3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "munza",
+        "repo": "tv-dashboard",
         "type": "github"
       }
     }

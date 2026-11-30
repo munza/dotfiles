@@ -35,6 +35,10 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
+    # The TV dashboard that hosts/homelab serves.
+    tv-dashboard.url = "github:munza/tv-dashboard";
+    tv-dashboard.inputs.nixpkgs.follows = "nixpkgs";
+
     blueprint.url = "github:numtide/blueprint";
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
 
