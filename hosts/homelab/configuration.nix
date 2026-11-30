@@ -18,6 +18,7 @@ in
   imports = [
     flake.nixosModules.default
     inputs.disko.nixosModules.disko
+    ./containers.nix
     ./disko.nix
     ./hardware.nix
   ];
