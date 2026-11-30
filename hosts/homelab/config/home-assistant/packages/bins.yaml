@@ -1,0 +1,44 @@
+# Bin collection days, from the municipality's collection calendar
+# (afvalkalender.purmerend.nl), through the Waste Collection Schedule
+# integration (pinned in services/home-assistant.nix). Gives a calendar,
+# calendar.bin_collection, and the sensors below.
+#
+# Needs in secrets.yaml on the homelab: bins_postcode and bins_house_number.
+waste_collection_schedule:
+  sources:
+    - name: hvcgroep_nl
+      args:
+        postal_code: !secret bins_postcode
+        house_number: !secret bins_house_number
+        service: purmerend
+      calendar_title: Bin collection
+      customize:
+        - type: Papier en karton
+          alias: Paper
+          icon: mdi:package-variant
+        - type: Bio-afval
+          alias: Bio
+          icon: mdi:leaf
+        - type: Restafval
+          alias: Rest
+          icon: mdi:trash-can
+  # Times must be quoted.
+  fetch_time: "04:00"
+  sensors:
+    # "Paper tomorrow", "Bio in 3 days": the next collection of any kind.
+    - name: Next bin collection
+      value_template: >-
+        {{ value.types | join(', ') }}
+        {%- if value.daysTo == 0 %} today
+        {%- elif value.daysTo == 1 %} tomorrow
+        {%- else %} in {{ value.daysTo }} days{% endif %}
+    # The date of each bin's next collection.
+    - name: Paper collection
+      types: [Paper]
+      value_template: "{{ value.date.strftime('%Y-%m-%d') }}"
+    - name: Bio collection
+      types: [Bio]
+      value_template: "{{ value.date.strftime('%Y-%m-%d') }}"
+    - name: Rest collection
+      types: [Rest]
+      value_template: "{{ value.date.strftime('%Y-%m-%d') }}"

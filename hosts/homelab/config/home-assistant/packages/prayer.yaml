@@ -1,0 +1,53 @@
+# Prayer times as the local mosque publishes them, read from the TV
+# dashboard's feed (services/tv-dashboard.nix; it reads the mosque's Mawaqit
+# calendar daily and keeps the year), so the dashboard and Home Assistant
+# always agree. The mosque is set in the dashboard's settings on the homelab.
+#
+# Each prayer is a timestamp sensor for today, ready for automations such as
+# playing the Adhan:
+#   triggers:
+#     - trigger: time
+#       at: sensor.fajr
+rest:
+  - resource: http://127.0.0.1:8090/prayer.json
+    scan_interval: 900
+    sensor:
+      - name: Fajr
+        unique_id: prayer_fajr
+        icon: mdi:weather-night
+        device_class: timestamp
+        value_template: "{{ value_json.fajr }}"
+      - name: Sunrise
+        unique_id: prayer_sunrise
+        icon: mdi:weather-sunset-up
+        device_class: timestamp
+        value_template: "{{ value_json.sunrise }}"
+      - name: Dhuhr
+        unique_id: prayer_dhuhr
+        icon: mdi:weather-sunny
+        device_class: timestamp
+        value_template: "{{ value_json.dhuhr }}"
+      - name: Asr
+        unique_id: prayer_asr
+        icon: mdi:weather-partly-cloudy
+        device_class: timestamp
+        value_template: "{{ value_json.asr }}"
+      - name: Maghrib
+        unique_id: prayer_maghrib
+        icon: mdi:weather-sunset-down
+        device_class: timestamp
+        value_template: "{{ value_json.maghrib }}"
+      - name: Isha
+        unique_id: prayer_isha
+        icon: mdi:weather-night
+        device_class: timestamp
+        value_template: "{{ value_json.isha }}"
+      # The next of the five, by name ("Fajr"), with when and the mosque.
+      - name: Next prayer
+        unique_id: prayer_next
+        icon: mdi:mosque
+        value_template: "{{ value_json.next | title }}"
+        json_attributes:
+          - next_at
+          - mosque
+          - jumua

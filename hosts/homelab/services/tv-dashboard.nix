@@ -31,6 +31,10 @@ in
     serviceConfig = {
       ExecStart = lib.getExe inputs.tv-dashboard.packages.${pkgs.stdenv.hostPlatform.system}.default;
       DynamicUser = true;
+      # /var/lib/tv-dashboard ($STATE_DIRECTORY): the year's prayer times,
+      # translated news and recent exchange rates, kept so a restart or an
+      # outage loses nothing.
+      StateDirectory = "tv-dashboard";
       Restart = "on-failure";
       # It only serves pages, so it gets no access to the rest of the system.
       ProtectSystem = "strict";
@@ -69,6 +73,11 @@ in
       Persistent = true;
     };
   };
+
+  # Family photos for the dashboard's photo panel: copy pictures (JPEG, PNG,
+  # WebP) in with `scp *.jpg homelab:/srv/family-photos/`. They stay on this
+  # machine; the dashboard only reads them.
+  systemd.tmpfiles.rules = [ "d /srv/family-photos 0755 munza users -" ];
 
   networking.firewall = {
     interfaces.tailscale0.allowedTCPPorts = [ port ];

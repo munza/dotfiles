@@ -394,11 +394,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796059648,
-        "narHash": "sha256-VKklU8XFPbtZvOE4FipApL9bjYgcYNMRPEp1QCRmWKU=",
+        "lastModified": 1796080028,
+        "narHash": "sha256-Ed9uiWVPkNnFvkjKnf0PnQxYa2Dlnr6Pv5riR3r5dLo=",
         "owner": "munza",
         "repo": "tv-dashboard",
-        "rev": "dd6e3f5fcb5558ee0aa354d669e45a42fe122df3",
+        "rev": "73d5a374381fc9e6694508e374c61f185668ba49",
         "type": "github"
       },
       "original": {

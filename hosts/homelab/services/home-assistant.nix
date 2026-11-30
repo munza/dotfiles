@@ -3,7 +3,17 @@
 #
 # To update, bump the version below (releases: github.com/home-assistant/core)
 # and run homelab-switch.
-{ config, ... }:
+{ config, pkgs, ... }:
+let
+  # Custom integrations, pinned and mounted read-only, instead of HACS.
+  # Waste Collection Schedule: bin days (packages/bins.yaml).
+  wasteCollection = pkgs.fetchFromGitHub {
+    owner = "mampfes";
+    repo = "hacs_waste_collection_schedule";
+    rev = "v2.36.0";
+    hash = "sha256-uCWvglnDeJ4/QE1+gnLqM4i6tb5XVb7aQDQC3xOZjfg=";
+  };
+in
 {
   virtualisation.oci-containers.containers.home-assistant = {
     image = "ghcr.io/home-assistant/home-assistant:2026.11.3";
@@ -14,6 +24,7 @@
       # The main config and the automations kept in this repo, read-only.
       "${../config/home-assistant/configuration.yaml}:/config/configuration.yaml:ro"
       "${../config/home-assistant/packages}:/config/packages:ro"
+      "${wasteCollection}/custom_components/waste_collection_schedule:/config/custom_components/waste_collection_schedule:ro"
       # Bluetooth, through the host's BlueZ.
       "/run/dbus:/run/dbus:ro"
     ];
