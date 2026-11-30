@@ -1,10 +1,10 @@
 # dotfiles
 
-My Nix configuration for **macOS** — nix-darwin and home-manager from a single flake, set up so anyone can fork it and make it their own.
+My Nix configuration for **macOS** — nix-darwin and home-manager from a single flake, set up so anyone can fork it and make it their own. The same flake also runs my [NixOS home server](#home-server-nixos).
 
 **[munza.github.io/dotfiles](https://munza.github.io/dotfiles)** — the short version, with every command ready to copy.
 
-Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery of hosts and modules, [nix-darwin](https://github.com/nix-darwin/nix-darwin) for the system, [home-manager](https://github.com/nix-community/home-manager) for user-level config, [nix-homebrew](https://github.com/zhaofengli/nix-homebrew) for GUI apps, and [nh](https://github.com/nix-community/nh) for rebuilds with a package diff.
+Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery of hosts and modules, [nix-darwin](https://github.com/nix-darwin/nix-darwin) for the system, [home-manager](https://github.com/nix-community/home-manager) for user-level config, [nix-homebrew](https://github.com/zhaofengli/nix-homebrew) for GUI apps, and [nh](https://github.com/nix-community/nh) for rebuilds with a package diff. The server is installed over SSH with [nixos-anywhere](https://github.com/nix-community/nixos-anywhere), its disk laid out by [disko](https://github.com/nix-community/disko).
 
 ## Structure
 
@@ -43,11 +43,15 @@ Built with [blueprint](https://github.com/numtide/blueprint) for auto-discovery 
     │   ├── darwin-configuration.nix
     │   ├── users/example.nix
     │   └── config/            # its own editable files, over the shared ones: ghostty, nvim
-    └── macmini/               # my Mac Mini (aarch64-darwin)
-        ├── darwin-configuration.nix
-        ├── system/            # packages, Homebrew apps, macOS preferences, hotkeys
-        ├── users/munza/       # home-manager config, one file per tool
-        └── config/            # its own editable files: TinyCast's settings
+    ├── macmini/               # my Mac Mini (aarch64-darwin)
+    │   ├── darwin-configuration.nix
+    │   ├── system/            # packages, Homebrew apps, macOS preferences, hotkeys
+    │   ├── users/munza/       # home-manager config, one file per tool; homelab.nix reaches the server
+    │   └── config/            # its own editable files: TinyCast's settings
+    └── homelab/               # my home server, a Minisforum UM790 Pro (x86_64-linux, NixOS)
+        ├── configuration.nix  # boot, Wi-Fi, key-only SSH, the user, Nix
+        ├── hardware.nix       # from nixos-generate-config, without file systems
+        └── disko.nix          # the NVMe: EFI + ext4, created by the install
 ```
 
 ## What You Get
@@ -159,6 +163,44 @@ sudo darwin-rebuild --rollback    # back to the previous generation
 ```
 
 All of these work from any directory. In zsh, quote anything with a `#` in it (`'.#my-mac'`) — `#` is a glob character there.
+
+## Home Server (NixOS)
+
+[`hosts/homelab`](hosts/homelab) is a NixOS machine managed from the Mac: installed once over SSH, then updated with one command. It builds its own system, so the Mac needs no Linux builder.
+
+**Install** (wipes the disk named in `disko.nix`):
+
+1. Boot the [NixOS minimal ISO](https://nixos.org/download/) from a USB stick. On a Mac, write it with `sudo dd if=<iso> of=/dev/rdiskN bs=4M status=progress`, with the stick's disk from `diskutil list external`.
+2. On the machine: join Wi-Fi with `nmcli device wifi connect <ssid> --ask`, set a temporary password with `sudo passwd root`, and note its address with `ip -br a`.
+3. From the Mac: `ssh-copy-id root@<ip>`, then look at the hardware with `ssh root@<ip> nixos-generate-config --show-hardware-config --no-filesystems` and `lsblk`, and update `hardware.nix` and `disko.nix` to match.
+4. Copy the installer's Wi-Fi profile, so the installed system can connect, without putting the password in the repo:
+
+   ```sh
+   mkdir -p /tmp/extra/etc/NetworkManager/system-connections
+   ssh root@<ip> 'cat /etc/NetworkManager/system-connections/*.nmconnection' \
+     > /tmp/extra/etc/NetworkManager/system-connections/wifi.nmconnection
+   chmod 600 /tmp/extra/etc/NetworkManager/system-connections/wifi.nmconnection
+   ```
+
+5. Install, then remove the USB stick while it reboots, and delete `/tmp/extra`:
+
+   ```sh
+   nix run github:nix-community/nixos-anywhere -- --flake .#homelab \
+     --target-host root@<ip> --build-on remote --extra-files /tmp/extra
+   ```
+
+   Files from `--extra-files` arrive owned by root; `--chown` isn't needed, and currently cuts long paths short.
+
+6. Logins are by SSH key, so no account has a password. Set one for the console, in case the network ever breaks: boot the USB stick once more and run `sudo mount /dev/nvme0n1p2 /mnt && sudo nixos-enter --root /mnt -c 'passwd munza'` on the machine's keyboard.
+
+**Update**, from the Mac:
+
+```sh
+homelab-switch    # build on the server, show the package diff, switch on yes
+ssh homelab       # log in
+```
+
+`homelab-switch` is `nh os switch` with `--target-host` and `--build-host` set to the server; both it and the `homelab` SSH entry are in [`hosts/macmini/users/munza/homelab.nix`](hosts/macmini/users/munza/homelab.nix).
 
 ## Configuration Guide
 
