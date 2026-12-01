@@ -23,7 +23,9 @@ in
   systemd.services.tv-dashboard = {
     description = "TV dashboard";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
+    # Waits for the network, so its first fetches after a boot don't fail.
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
     environment = {
       PORT = toString port;
       TV_DASHBOARD_CONFIG = "/etc/tv-dashboard/config.yaml";

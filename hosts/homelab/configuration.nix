@@ -26,6 +26,7 @@ in
     ./services/home-assistant.nix
     ./services/homepage.nix
     ./services/tv-dashboard.nix
+    ./services/zigbee.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
